@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My First JavaScript</title>
+</head>
+
+<body>
+<h1>Sample 1</h1>
+<button onclick="alert('Wsg Pretty Boy')">Click</button>
+
+<div>
+    <h2>Sample 2: Function Button</h2>
+    <button onclick="displayMessage()">Click me</button>
+    <p id="sample2Message"></p>
+</div>
+
+<div>
+    <h2>Sample 3: Change text button</h2>
+    <p id="demo3">This text will change</p>
+    <button onclick="sayHello()">Click here</button>
+    <p class="note">Using document.getElementById().innerHTML</p>
+</div>
+
+<div>
+    <h2>Sample 4: Counter Button</h2>
+    <p>You clicked: <span id="countDisplay">0</span> times</p>
+    <button onclick="incrementCounter()">Click to count</button>
+    <p class="note">Form lecture: let counter = 0; counter++;</p>
+</div>
+
+<div>
+    <h2>Sample 5: Input Field Function</h2>
+    <input type="text" id="userInput" placeholder="Enter your name">
+    <button onclick="displayUserInput()">Submit</button>
+    <p id="outputMessage"></p>
+</div>
+
+<div>
+    <h2>Sample 6: If Statement</h2>
+    <input type="number" id="ageInput" placeholder="Enter your age">
+    <button onclick="checkAge()">Check</button>
+    <p id="ageMessage"></p>
+</div>
+
+<div>
+    <h2>Sample 7: Calculator (Multiple Parameters)</h2>
+    <input type="number" id="num1" placeholder="Enter first number">
+    <input type="number" id="num2" placeholder="Enter second number">
+    <div>
+        <button onclick="performCalculation('+')">+</button>
+        <button onclick="performCalculation('-')">-</button>
+        <button onclick="performCalculation('*')">*</button>
+        <button onclick="performCalculation('/')">/</button>
+        <button onclick="clearCalculator()">Clear</button>
+    </div>
+    <p id="calculatorResult"></p>
+    <p class="note">Using multiple parameters: calculate(num1, num2, operator)</p>
+</div>
+<div> 
+     <h2>Sample 8: Toggle Button (Boolean) --></h2>
+     <button onclick=""
+</div>
+
+<script>
+alert("Whole Eel Maursel Moss");	
+console.log("Hello from the console");
+document.write("<p>Hello From JavaScript</p>");
+
+let counter = 0;
+
+function greet(name){
+    return "Hello, " + name + "!";
+}
+
+function displayMessage(){
+    document.getElementById("sample2Message").innerHTML = "Sample 2 works! This is a function button.";
+}
+
+function sayHello(){
+    document.getElementById("demo3").innerHTML = "Hello! Text has changed!";
+}
+
+function incrementCounter(){
+    counter++;
+    document.getElementById("countDisplay").innerHTML = counter;
+}
+
+function displayUserInput(){
+    let userInput = document.getElementById("userInput").value;
+    if(userInput.trim() !== ""){
+        document.getElementById("outputMessage").innerHTML = greet(userInput);
+    } else {
+        document.getElementById("outputMessage").innerHTML = "Please enter a name!";
+    }
+}
+
+function checkAge(){
+    let age = document.getElementById("ageInput").value;
+    let message = "";
+    
+    if(age < 13){
+        message = "You are a child!";
+    } else if(age >= 13 && age < 18){
+        message = "You are a teenager!";
+    } else if(age >= 18 && age < 65){
+        message = "You are an adult!";
+    } else if(age >= 65){
+        message = "You are a senior!";
+    } else {
+        message = "Please enter a valid age!";
+    }
+    
+    document.getElementById("ageMessage").innerHTML = message;
+}
+
+function calculate(num1, num2, operator){
+    if(isNaN(num1) || isNaN(num2)){
+        return "Please enter valid numbers!";
+    }
+    
+    let result;
+    
+    switch(operator){
+        case '+':
+            result = num1 + num2;
+            break;
+        case '-':
+            result = num1 - num2;
+            break;
+        case '*':
+            result = num1 * num2;
+            break;
+        case '/':
+            if(num2 === 0){
+                return "Cannot divide by zero!";
+            }
+            result = num1 / num2;
+            break;
+        default:
+            return "Invalid operator!";
+    }
+    
+    return result;
+}
+
+function performCalculation(operator){
+    let num1 = parseFloat(document.getElementById("num1").value);
+    let num2 = parseFloat(document.getElementById("num2").value);
+    let result = calculate(num1, num2, operator);
+    document.getElementById("calculatorResult").innerHTML = "Result: " + result;
+}
+
+function clearCalculator(){
+    document.getElementById("num1").value = "";
+    document.getElementById("num2").value = "";
+    document.getElementById("calculatorResult").innerHTML = "";
+}
+</script>
+</body>
+</html>
